@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>專業股票分析工具</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>專業股票技術分析</h1>
+            <div class="stock-info">
+                <span id="infoVersion">Ver. 2.0</span>
+                <span>代碼: <strong id="infoStockCode">----</strong></span>
+                <span>最後交易日: <strong id="infoLastDate">----</strong></span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="input-row">
+                <div class="input-wrapper">
+                    <label for="stockSymbol">股票代碼</label>
+                    <input type="text" id="stockSymbol" placeholder="例：2330.TW">
+                </div>
+                <div class="input-wrapper">
+                    <label for="startDate">開始日期</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="input-wrapper">
+                    <label for="endDate">結束日期</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="fetchData">查詢數據</button>
+                <button id="exportCSV">導出CSV</button>
+                <button id="toggleVolumeBtn">切換成交量</button>
+                <button id="toggleMacdBtn">切換MACD</button>
+                <button id="toggleKdBtn">切換KD</button>
+            </div>
+        </div>
+
+        <div id="error" class="error"></div>
+        <div id="loading" class="loading">載入中...</div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">K線圖</span>
+            </div>
+            <div id="stockChart"></div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">成交量</span>
+            </div>
+            <div id="volumeChart"></div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">MACD指標</span>
+            </div>
+            <div id="macdChart"></div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">KD指標</span>
+            </div>
+            <div id="kdChart"></div>
+        </div>
+
+        <div class="table-container">
+            <div class="chart-header">
+                <span class="chart-title">歷史數據</span>
+            </div>
+            <table id="priceTable">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>開盤</th>
+                        <th>最高</th>
+                        <th>最低</th>
+                        <th>收盤</th>
+                        <th>成交量</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
